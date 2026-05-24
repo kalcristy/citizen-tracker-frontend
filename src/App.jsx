@@ -484,7 +484,7 @@ function DeleteModal({ visible, c, onConfirm, onCancel }) {
 }
 
 // ── Main App ──
-const API_URL = "/api/users";
+const API_URL = import.meta.env.VITE_API_URL || "https://citizen-tracker-backend.vercel.app/api/users";
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("spidey-theme") || "dark");
