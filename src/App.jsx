@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import "./App.css";
+import "./photo.css";
 
 // ── Theme Content ──
 const themeContent = {
@@ -68,47 +69,6 @@ const themeContent = {
     toastDelete: "🕸️ Agent eliminated!",
   },
 };
-
-// ── Spider / Bat SVG Logos ──
-function SpiderLogo() {
-  return (
-    <svg viewBox="0 0 60 60" width="48" height="48">
-      <ellipse cx="30" cy="32" rx="10" ry="13" fill="#e31c1c" />
-      <ellipse cx="30" cy="21" rx="8" ry="9" fill="#e31c1c" />
-      <line x1="30" y1="12" x2="30" y2="45" stroke="#fff" strokeWidth="0.7" opacity="0.4" />
-      <line x1="20" y1="21" x2="40" y2="21" stroke="#fff" strokeWidth="0.7" opacity="0.4" />
-      <line x1="21" y1="31" x2="39" y2="31" stroke="#fff" strokeWidth="0.7" opacity="0.4" />
-      <ellipse cx="25" cy="19" rx="5" ry="4" fill="white" />
-      <ellipse cx="35" cy="19" rx="5" ry="4" fill="white" />
-      <ellipse cx="25" cy="19" rx="3" ry="2.5" fill="#aad4f1" />
-      <ellipse cx="35" cy="19" rx="3" ry="2.5" fill="#aad4f1" />
-      <line x1="20" y1="25" x2="3" y2="16" stroke="#c0121a" strokeWidth="2.2" strokeLinecap="round" />
-      <line x1="20" y1="30" x2="2" y2="29" stroke="#c0121a" strokeWidth="2.2" strokeLinecap="round" />
-      <line x1="21" y1="36" x2="5" y2="44" stroke="#c0121a" strokeWidth="2.2" strokeLinecap="round" />
-      <line x1="40" y1="25" x2="57" y2="16" stroke="#c0121a" strokeWidth="2.2" strokeLinecap="round" />
-      <line x1="40" y1="30" x2="58" y2="29" stroke="#c0121a" strokeWidth="2.2" strokeLinecap="round" />
-      <line x1="39" y1="36" x2="55" y2="44" stroke="#c0121a" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function BatmanLogo() {
-  return (
-    <svg viewBox="0 0 60 60" width="48" height="48">
-      <ellipse cx="30" cy="35" rx="8" ry="10" fill="#f5c518" />
-      <polygon points="22,20 18,8 26,18" fill="#f5c518" />
-      <polygon points="38,20 42,8 34,18" fill="#f5c518" />
-      <path d="M22,28 Q10,18 2,22 Q8,30 14,32 Z" fill="#f5c518" />
-      <path d="M38,28 Q50,18 58,22 Q52,30 46,32 Z" fill="#f5c518" />
-      <path d="M22,28 Q10,18 2,22" fill="none" stroke="#c49a00" strokeWidth="0.8" />
-      <path d="M38,28 Q50,18 58,22" fill="none" stroke="#c49a00" strokeWidth="0.8" />
-      <ellipse cx="26" cy="28" rx="3" ry="2" fill="white" opacity="0.9" />
-      <ellipse cx="34" cy="28" rx="3" ry="2" fill="white" opacity="0.9" />
-      <path d="M23,25 Q26,22 30,24 Q34,22 37,25" fill="none" stroke="#c49a00" strokeWidth="1" />
-      <path d="M20,42 Q15,52 10,55 Q22,50 30,52 Q38,50 50,55 Q45,52 40,42 Q35,46 30,44 Q25,46 20,42Z" fill="#f5c518" />
-    </svg>
-  );
-}
 
 // ── Web Canvas ──
 function WebCanvas({ theme }) {
@@ -227,12 +187,12 @@ function Toast({ message, type, visible }) {
 }
 
 // ── Header ──
-function Header({ theme, c, totalCount, onToggleTheme }) {
+function Header({ c, totalCount, onToggleTheme }) {
   return (
     <header className="header">
       <div className="header-left">
         <div className="spidey-logo">
-          {theme === "light" ? <SpiderLogo /> : <BatmanLogo />}
+          <img className="header-avatar" src="/me.png" alt="Kalyan" />
         </div>
         <div>
           <div className="header-title">{c.headerTitle}</div>
@@ -253,19 +213,11 @@ function Header({ theme, c, totalCount, onToggleTheme }) {
   );
 }
 
-// ── Hero Strip ──
+// ── Hero Strip (with photo) ──
 function HeroStrip({ c }) {
   return (
-    <div className="hero-strip">
-      <div className="hero-webs left-webs">
-        <svg viewBox="0 0 180 200" width="180" height="200">
-          <path d="M180,0 Q80,60 0,120" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M180,30 Q90,80 0,150" fill="none" stroke="currentColor" strokeWidth="0.8" />
-          <path d="M180,70 Q100,110 0,180" fill="none" stroke="currentColor" strokeWidth="0.6" />
-          <path d="M160,0 Q80,40 20,120" fill="none" stroke="currentColor" strokeWidth="0.5" />
-          <path d="M130,0 Q60,50 0,80" fill="none" stroke="currentColor" strokeWidth="0.5" />
-        </svg>
-      </div>
+    <div className="hero-strip hero-photo">
+      <div className="hero-glow"></div>
       <div className="hero-text">
         <p className="hero-eyebrow">{c.heroEyebrow}</p>
         <h1 className="hero-h1">
@@ -274,14 +226,9 @@ function HeroStrip({ c }) {
         </h1>
         <p className="hero-tagline">{c.heroTagline}</p>
       </div>
-      <div className="hero-webs right-webs">
-        <svg viewBox="0 0 180 200" width="180" height="200">
-          <path d="M0,0 Q100,60 180,120" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M0,30 Q90,80 180,150" fill="none" stroke="currentColor" strokeWidth="0.8" />
-          <path d="M0,70 Q80,110 180,180" fill="none" stroke="currentColor" strokeWidth="0.6" />
-          <path d="M20,0 Q100,40 160,120" fill="none" stroke="currentColor" strokeWidth="0.5" />
-          <path d="M50,0 Q120,50 180,80" fill="none" stroke="currentColor" strokeWidth="0.5" />
-        </svg>
+      <div className="hero-portrait">
+        <div className="portrait-ring"></div>
+        <img src="/me.png" alt="Kalyan" />
       </div>
     </div>
   );
@@ -398,7 +345,7 @@ function UserCard({ user, idx, onEdit, onDelete }) {
 }
 
 // ── List Panel ──
-function ListPanel({ c, users, allUsers, onEdit, onDelete }) {
+function ListPanel({ c, users, onEdit, onDelete }) {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
 
@@ -484,7 +431,9 @@ function DeleteModal({ visible, c, onConfirm, onCancel }) {
 }
 
 // ── Main App ──
-const API_URL = import.meta.env.VITE_API_URL || "https://citizen-tracker-backend.vercel.app/api/users";
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://citizen-tracker-backend.vercel.app/api/users";
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("spidey-theme") || "dark");
@@ -570,7 +519,6 @@ export default function App() {
       <Toast message={toast.message} type={toast.type} visible={toast.visible} />
 
       <Header
-        theme={theme}
         c={c}
         totalCount={users.length}
         onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
